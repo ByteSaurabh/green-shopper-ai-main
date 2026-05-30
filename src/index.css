@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 80 25% 97%;
+    --foreground: 120 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 15%;
+
+    --primary: 100 55% 28%;
+    --primary-foreground: 80 30% 96%;
+
+    --secondary: 90 15% 90%;
+    --secondary-foreground: 120 15% 20%;
+
+    --muted: 80 10% 93%;
+    --muted-foreground: 100 5% 45%;
+
+    --accent: 140 35% 40%;
+    --accent-foreground: 80 30% 96%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 90 15% 87%;
+    --input: 90 15% 87%;
+    --ring: 100 55% 28%;
+
+    --radius: 0.75rem;
+
+    --eco-excellent: 140 60% 40%;
+    --eco-good: 100 50% 45%;
+    --eco-moderate: 45 80% 50%;
+    --eco-poor: 15 80% 50%;
+    --eco-bad: 0 70% 50%;
+
+    --sage: 100 20% 75%;
+    --cream: 45 30% 96%;
+    --forest: 120 40% 22%;
+    --leaf: 90 50% 50%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 120 10% 8%;
+    --foreground: 80 15% 92%;
+    --card: 120 10% 12%;
+    --card-foreground: 80 15% 92%;
+    --popover: 120 10% 12%;
+    --popover-foreground: 80 15% 92%;
+    --primary: 100 50% 45%;
+    --primary-foreground: 120 10% 8%;
+    --secondary: 120 10% 18%;
+    --secondary-foreground: 80 15% 92%;
+    --muted: 120 8% 18%;
+    --muted-foreground: 100 8% 55%;
+    --accent: 140 30% 45%;
+    --accent-foreground: 120 10% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 120 8% 20%;
+    --input: 120 8% 20%;
+    --ring: 100 50% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .eco-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .eco-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .eco-card {
+    @apply bg-card rounded-xl border border-border shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .eco-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .eco-score-excellent {
+    @apply bg-[hsl(var(--eco-excellent)/0.12)] text-[hsl(var(--eco-excellent))];
+  }
+  .eco-score-good {
+    @apply bg-[hsl(var(--eco-good)/0.12)] text-[hsl(var(--eco-good))];
+  }
+  .eco-score-moderate {
+    @apply bg-[hsl(var(--eco-moderate)/0.12)] text-[hsl(var(--eco-moderate))];
+  }
+  .eco-score-poor {
+    @apply bg-[hsl(var(--eco-poor)/0.12)] text-[hsl(var(--eco-poor))];
+  }
+}

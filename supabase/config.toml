@@ -1,0 +1,4 @@
+project_id = "nclkfatofhavfpsieecx"
+
+[functions.eco-ai]
+verify_jwt = false
